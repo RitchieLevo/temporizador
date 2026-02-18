@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Alarma</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<style></style>
+
+
+
+<body onload="comenzarReloj()">
+    
+    <input type="number" id="tiempoElegido">
+    <button onclick="comenzarTiempo()">Alarma</button>
+    <h1 id="textoAlarma">00:00:00</h1>
+    
+    
+    <audio id="audioAlarma">
+        <source src="sonidos-alarma/alarma.mp3" type="audio/mpeg">
+        sonido no habilitado
+    </audio>
+
+    <script>
+
+        // Obtengo referencias a los elementos del DOM
+        let elementoSegundos = document.getElementById("tiempoElegido");
+        let elementoTextoAlarma = document.getElementById("textoAlarma");
+        let elementoAudioAlarma = document.getElementById("audioAlarma");
+
+        // Inicio la alarma cuando el usuario hace clic en el botón
+        function comenzarTiempo(){
+            // Espero el tiempo que el usuario eligió y luego ejecuto tiempoCumplido
+            setTimeout(tiempoCumplido, 1000 * elementoSegundos.value);
+        }
+
+        // Ejecuto las acciones cuando el tiempo de la alarma se cumple
+        function tiempoCumplido(){
+            // Cambio el color del texto a verde
+            elementoTextoAlarma.style.color = "green";
+            // Reproduzco el sonido de alarma
+            elementoAudioAlarma.play();
+        }
+
+        // Inicio el reloj cuando la página carga
+        function comenzarReloj(){
+            // Actualizo la hora cada segundo
+            setInterval(ticTac, 1000);
+        }
+
+        // Actualizo la hora en pantalla
+        function ticTac(){
+            // Obtengo la fecha y hora actual
+            let tiempoActual = new Date();
+            // Extraigo las horas, minutos y segundos
+            let hora = tiempoActual.getHours();
+            let minutos = String(tiempoActual.getMinutes()).padStart(2, '0');
+            let segundos = String(tiempoActual.getSeconds()).padStart(2, '0');
+
+            // Formateo la hora como HH:MM:SS
+            let textoHora = hora + ":" + minutos + ":" + segundos;
+            // Muestro la hora en el elemento de la pantalla
+            elementoTextoAlarma.textContent = textoHora;
+
+            
+        }
+
+    </script>
+
+</body>
+</html>
